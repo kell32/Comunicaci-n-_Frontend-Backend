@@ -1,0 +1,21 @@
+<div class="list-container">
+  <h2>📺 Mi Colección de Medios</h2>
+  
+  <table class="media-table">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Tipo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of mediaItems">
+        <td>{{ item.title }}</td>
+        <td>{{ item.type }}</td>
+      </tr>
+      <tr *ngIf="mediaItems.length === 0">
+        <td colspan="2">No hay medios registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

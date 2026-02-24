@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # El Backend
+  media-backend:
+    build: ./media-backend
+    container_name: backend-container
+    ports:
+      - "3000:3000"
+    networks:
+      - media-net
+
+  # El Frontend (Angular + Nginx)
+  media-frontend:
+    build: ./media-frontend
+    container_name: frontend-container
+    ports:
+      - "80:80"  # Lo verás en http://localhost
+    depends_on:
+      - media-backend
+    networks:
+      - media-net
+
+networks:
+  media-net:
+    driver: bridge

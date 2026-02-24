@@ -1,0 +1,24 @@
+<div class="form-container">
+  <h3>➕ Agregar Nuevo Contenido</h3>
+  
+  <form (ngSubmit)="enviarDatos()">
+    <div class="form-group">
+      <label>Título:</label>
+      <input type="text" [(ngModel)]="nuevoMedio.title" name="title" placeholder="Ej: Inception" required>
+    </div>
+
+    <div class="form-group">
+      <label>Tipo:</label>
+      <select [(ngModel)]="nuevoMedio.type" name="type" required>
+        <option value="">Seleccione uno...</option>
+        <option value="Película">Película</option>
+        <option value="Serie">Serie</option>
+        <option value="Documental">Documental</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="!nuevoMedio.title || !nuevoMedio.type">
+      Guardar Medios
+    </button>
+  </form>
+</div>
